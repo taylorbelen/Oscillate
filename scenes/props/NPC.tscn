@@ -1,0 +1,89 @@
+[gd_scene format=3 uid="uid://nash8t21uctt"]
+
+[ext_resource type="Script" uid="uid://cd3gsxyq62q2b" path="res://scripts/actors/NPC.gd" id="1_npc"]
+[ext_resource type="Texture2D" uid="uid://28ac56hryhvk" path="res://assets/sprites/npc_idle.png" id="2_u1jv5"]
+[ext_resource type="PackedScene" uid="uid://ca8aabnwxs2qw" path="res://scenes/ui/DialogueBubble.tscn" id="3_bubble"]
+[ext_resource type="Texture2D" uid="uid://7hl8xala7os8" path="res://assets/sprites/spot.png" id="4_tciug"]
+[ext_resource type="LabelSettings" uid="uid://cbxyxa21yoxcy" path="res://assets/gui/PromptSettings.tres" id="5_prompt"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jc52h"]
+atlas = ExtResource("2_u1jv5")
+region = Rect2(160, 0, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6sao2"]
+atlas = ExtResource("2_u1jv5")
+region = Rect2(240, 0, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r5vbj"]
+atlas = ExtResource("2_u1jv5")
+region = Rect2(320, 0, 80, 80)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ru7ao"]
+animations = [{
+"frames": [{
+"duration": 1.3,
+"texture": SubResource("AtlasTexture_jc52h")
+}, {
+"duration": 1.3,
+"texture": SubResource("AtlasTexture_6sao2")
+}, {
+"duration": 1.3,
+"texture": SubResource("AtlasTexture_r5vbj")
+}, {
+"duration": 1.3,
+"texture": SubResource("AtlasTexture_6sao2")
+}, {
+"duration": 1.3,
+"texture": SubResource("AtlasTexture_jc52h")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bksm8"]
+size = Vector2(88, 48)
+
+[node name="NPC" type="Area2D" unique_id=260613719]
+script = ExtResource("1_npc")
+dialogue_lines = Array[String](["Hello there!", ""])
+interaction_mode = 1
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=1387071369]
+light_mask = 2
+sprite_frames = SubResource("SpriteFrames_ru7ao")
+frame_progress = 0.8009897
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=125292759]
+position = Vector2(-20, 0)
+shape = SubResource("RectangleShape2D_bksm8")
+
+[node name="DialogueBubble" parent="." unique_id=866899690 instance=ExtResource("3_bubble")]
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=665283760]
+texture = ExtResource("4_tciug")
+
+[node name="InteractPrompt" type="RichTextLabel" parent="." unique_id=1122334455]
+visible = false
+light_mask = 0
+z_index = 10
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -150.0
+offset_top = -38.0
+offset_right = 150.0
+offset_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(0.5, 0.5)
+pivot_offset = Vector2(150, 20)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.8)
+theme_override_constants/shadow_outline_size = 4
+bbcode_enabled = true
+text = "[center]Press [img=32]res://assets/gui/z_key.png[/img] to talk[/center]"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0

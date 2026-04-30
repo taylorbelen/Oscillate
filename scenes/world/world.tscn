@@ -1,0 +1,389 @@
+[gd_scene format=3 uid="uid://dpm825edjh2ue"]
+
+[ext_resource type="Script" uid="uid://chytaaek0e7o" path="res://scenes/world/world.gd" id="1_mxkvs"]
+[ext_resource type="PackedScene" uid="uid://cby2e0bpg7mi4" path="res://scenes/rooms/room_1.tscn" id="1_tlwt5"]
+[ext_resource type="PackedScene" uid="uid://b535rarotcuj5" path="res://scenes/rooms/room_2.tscn" id="2_room2"]
+[ext_resource type="Script" uid="uid://djdvg40232ebd" path="res://scripts/world/ShakeCamera2D.gd" id="3_cam"]
+[ext_resource type="Script" uid="uid://di5trriwftgwv" path="res://scripts/world/RoomManager.gd" id="4_mgr"]
+[ext_resource type="Script" uid="uid://bs8726a6mbn5x" path="res://scripts/world/EntryArea.gd" id="5_entry"]
+[ext_resource type="PackedScene" uid="uid://c3ivophiwlmrh" path="res://scenes/player/player.tscn" id="6_pkg7o"]
+[ext_resource type="Texture2D" uid="uid://dofw7qp8r3qfb" path="res://assets/background/spacebg.png" id="7_spacebg"]
+[ext_resource type="PackedScene" uid="uid://b1kdgotuyb6p6" path="res://scenes/rooms/room_3.tscn" id="8_2o6r5"]
+[ext_resource type="PackedScene" uid="uid://dpwwnylukckmj" path="res://scenes/rooms/room_4.tscn" id="9_umvgx"]
+[ext_resource type="PackedScene" uid="uid://c8fp8f75gi03u" path="res://scenes/rooms/room_5.tscn" id="11_m114p"]
+[ext_resource type="PackedScene" uid="uid://s4sd2e14kla" path="res://scenes/rooms/room_6.tscn" id="12_bt7bg"]
+[ext_resource type="PackedScene" uid="uid://c7xk8p6n7n7n7" path="res://scenes/hazards/KillZone.tscn" id="12_kill"]
+[ext_resource type="PackedScene" uid="uid://b65rjocytxfkl" path="res://scenes/rooms/room_7.tscn" id="13_wbwoo"]
+[ext_resource type="PackedScene" uid="uid://b6cmrlijpo2wd" path="res://scenes/rooms/room_8.tscn" id="18_tytul"]
+[ext_resource type="Script" uid="uid://b6rrebf8v5a4" path="res://scripts/hazards/Hazard.gd" id="18_wbwoo"]
+[ext_resource type="PackedScene" uid="uid://dwngwjhxyq1wl" path="res://scenes/rooms/room_9.tscn" id="20_t634p"]
+[ext_resource type="PackedScene" uid="uid://d2hogwnc7vqw5" path="res://scenes/ui/PauseMenu.tscn" id="21_pause"]
+[ext_resource type="PackedScene" uid="uid://fp8gx6v3kddp" path="res://scenes/ui/VictoryMenu.tscn" id="22_victory"]
+[ext_resource type="PackedScene" uid="uid://b318skqr0kvd4" path="res://scenes/props/TutorialSign.tscn" id="24_tutorial"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_70uel"]
+size = Vector2(395, 29)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x0nq1"]
+size = Vector2(508.5, 29)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hiqwa"]
+size = Vector2(208, 10)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_dwbse"]
+normal = Vector2(1, 0)
+
+[sub_resource type="Environment" id="Environment_umvgx"]
+background_mode = 3
+glow_enabled = true
+glow_bloom = 0.3
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rwifv"]
+size = Vector2(48, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_doorway"]
+size = Vector2(20, 289.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k3n1d"]
+size = Vector2(70, 16.75)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2o6r5"]
+size = Vector2(70, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_umvgx"]
+size = Vector2(20, 88)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mxkvs"]
+size = Vector2(20, 88)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_71ii3"]
+size = Vector2(20, 76)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bt7bg"]
+size = Vector2(20, 76)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wbwoo"]
+size = Vector2(80, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tytul"]
+size = Vector2(80, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t634p"]
+size = Vector2(20, 425)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6hctx"]
+size = Vector2(20, 425)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ues17"]
+size = Vector2(20, 425)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xq18t"]
+size = Vector2(20, 425)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ckok1"]
+size = Vector2(48, 20)
+
+[node name="World" type="Node2D" unique_id=594400531]
+scale = Vector2(2, 2)
+script = ExtResource("1_mxkvs")
+metadata/_edit_horizontal_guides_ = [720.0]
+
+[node name="Background" type="Parallax2D" parent="." unique_id=1619170520]
+z_index = -40
+scroll_scale = Vector2(0.15, 0.15)
+repeat_size = Vector2(256, 256)
+repeat_times = 50
+limit_begin = Vector2(-100000, -100000)
+limit_end = Vector2(100000, 100000)
+
+[node name="Sprite2D" type="Sprite2D" parent="Background" unique_id=14913408]
+modulate = Color(0.4, 0.4, 0.4, 1)
+texture = ExtResource("7_spacebg")
+
+[node name="RoomManager" type="Node" parent="." unique_id=1764138651]
+script = ExtResource("4_mgr")
+player_path = NodePath("../Player")
+camera_path = NodePath("../ShakeCamera2D")
+current_room_path = NodePath("../Rooms/Room1")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1338110828]
+follow_viewport_enabled = true
+
+[node name="PauseMenu" parent="." unique_id=1537753929 instance=ExtResource("21_pause")]
+visible = false
+
+[node name="VictoryMenu" parent="." unique_id=2057461092 instance=ExtResource("22_victory")]
+visible = false
+
+[node name="Player" parent="." unique_id=1115475273 instance=ExtResource("6_pkg7o")]
+position = Vector2(128, 272)
+scale = Vector2(1.5, 1.5)
+
+[node name="ShakeCamera2D" type="Camera2D" parent="." unique_id=667693242]
+position = Vector2(1, 0)
+limit_left = 0
+limit_bottom = 720
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0
+script = ExtResource("3_cam")
+
+[node name="KillZone" parent="." unique_id=1340148727 instance=ExtResource("12_kill")]
+position = Vector2(5000, 416)
+script = ExtResource("18_wbwoo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="KillZone" unique_id=2044019455]
+position = Vector2(-3956, -28.5)
+shape = SubResource("RectangleShape2D_70uel")
+debug_color = Color(1, 0, 0, 0.42)
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="KillZone" unique_id=1701469565]
+position = Vector2(-480.25, 68.5)
+shape = SubResource("RectangleShape2D_x0nq1")
+debug_color = Color(1, 0, 0, 0.42)
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="KillZone" unique_id=1344229422]
+position = Vector2(-3488, -421)
+shape = SubResource("RectangleShape2D_hiqwa")
+debug_color = Color(1, 0, 0, 0.42)
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="KillZone" unique_id=187620424]
+position = Vector2(72, -348)
+shape = SubResource("RectangleShape2D_hiqwa")
+debug_color = Color(1, 0, 0, 0.42)
+
+[node name="RigidBody2D" type="RigidBody2D" parent="." unique_id=1368045735]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D" unique_id=2139650329]
+shape = SubResource("WorldBoundaryShape2D_dwbse")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=741371084]
+environment = SubResource("Environment_umvgx")
+
+[node name="Rooms" type="Node2D" parent="." unique_id=1331791460]
+
+[node name="Room1" parent="Rooms" unique_id=1149563544 instance=ExtResource("1_tlwt5")]
+scale = Vector2(1, 1)
+
+[node name="Room 2" parent="Rooms" unique_id=1277721540 instance=ExtResource("2_room2")]
+position = Vector2(640, 0)
+scale = Vector2(1, 1)
+
+[node name="Room 3" parent="Rooms" unique_id=173567535 instance=ExtResource("8_2o6r5")]
+position = Vector2(1024, -368)
+scale = Vector2(1, 1)
+
+[node name="Room 4" parent="Rooms" unique_id=1273967654 instance=ExtResource("9_umvgx")]
+position = Vector2(1696, -544)
+scale = Vector2(1, 1)
+
+[node name="Room 5" parent="Rooms" unique_id=1574570509 instance=ExtResource("11_m114p")]
+position = Vector2(2384, -302.5)
+scale = Vector2(1, 1)
+
+[node name="Room 6" parent="Rooms" unique_id=1830306508 instance=ExtResource("12_bt7bg")]
+position = Vector2(2928, 80)
+scale = Vector2(1, 1)
+
+[node name="Room 7" parent="Rooms" unique_id=274031174 instance=ExtResource("13_wbwoo")]
+position = Vector2(3536, 80)
+scale = Vector2(1, 1)
+
+[node name="Room 8" parent="Rooms" unique_id=657799951 instance=ExtResource("18_tytul")]
+position = Vector2(4224, 80)
+scale = Vector2(1, 1)
+
+[node name="Room 9" parent="Rooms" unique_id=593563328 instance=ExtResource("20_t634p")]
+position = Vector2(4720, -304)
+scale = Vector2(1, 1)
+
+[node name="Room 10" type="Node2D" parent="Rooms" unique_id=733080734]
+
+[node name="EntryToRoom10" type="Area2D" parent="." unique_id=1443390579]
+position = Vector2(5404, 12)
+script = ExtResource("5_entry")
+target_room_path = NodePath("../Rooms/Room 10")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EntryToRoom10" unique_id=827963011]
+position = Vector2(4, -44)
+shape = SubResource("RectangleShape2D_rwifv")
+
+[node name="ROOM ENTRIES" type="Node2D" parent="." unique_id=1259876712]
+
+[node name="1&2" type="Node2D" parent="ROOM ENTRIES" unique_id=1069866074]
+
+[node name="EntryToRoom1" type="Area2D" parent="ROOM ENTRIES/1&2" unique_id=1511834836]
+position = Vector2(632, 0)
+script = ExtResource("5_entry")
+target_room_path = NodePath("../../../Rooms/Room1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ROOM ENTRIES/1&2/EntryToRoom1" unique_id=1596606054]
+position = Vector2(0, 144.75)
+shape = SubResource("RectangleShape2D_doorway")
+
+[node name="EntryToRoom2" type="Area2D" parent="ROOM ENTRIES/1&2" unique_id=1556206071]
+position = Vector2(648, 0)
+script = ExtResource("5_entry")
+target_room_path = NodePath("../../../Rooms/Room 2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ROOM ENTRIES/1&2/EntryToRoom2" unique_id=1129247404]
+position = Vector2(0, 144.75)
+shape = SubResource("RectangleShape2D_doorway")
+
+[node name="2&3" type="Node2D" parent="ROOM ENTRIES" unique_id=445556491]
+
+[node name="EntryToRoom3" type="Area2D" parent="ROOM ENTRIES/2&3" unique_id=1790102031]
+position = Vector2(1105, -8)
+script = ExtResource("5_entry")
+target_room_path = NodePath("../../../Rooms/Room 3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ROOM ENTRIES/2&3/EntryToRoom3" unique_id=968902192]
+shape = SubResource("RectangleShape2D_k3n1d")
+
+[node name="EntryToRoom2From3" type="Area2D" parent="ROOM ENTRIES/2&3" unique_id=1091589536]
+position = Vector2(1105, 4)
+script = ExtResource("5_entry")
+target_room_path = NodePath("../../../Rooms/Room 2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ROOM ENTRIES/2&3/EntryToRoom2From3" unique_id=925713555]
+shape = SubResource("RectangleShape2D_2o6r5")
+
+[node name="3&4" type="Node2D" parent="ROOM ENTRIES" unique_id=1018481967]
+
+[node name="EntryToRoom4" type="Area2D" parent="ROOM ENTRIES/3&4" unique_id=1115839810]
+position = Vector2(1672, -388)
+script = ExtResource("5_entry")
+target_room_path = NodePath("../../../Rooms/Room 4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ROOM ENTRIES/3&4/EntryToRoom4" unique_id=1166717339]
+position = Vector2(0, 92)
+shape = SubResource("RectangleShape2D_umvgx")
+
+[node name="EntryToRoom3From4" type="Area2D" parent="ROOM ENTRIES/3&4" unique_id=170198556]
+position = Vector2(1656, -388)
+script = ExtResource("5_entry")
+target_room_path = NodePath("../../../Rooms/Room 3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ROOM ENTRIES/3&4/EntryToRoom3From4" unique_id=1959903362]
+position = Vector2(0, 92)
+shape = SubResource("RectangleShape2D_mxkvs")
+
+[node name="4&5" type="Node2D" parent="ROOM ENTRIES" unique_id=920463798]
+position = Vector2(3.5, 21.5)
+
+[node name="EntryToRoom5" type="Area2D" parent="ROOM ENTRIES/4&5" unique_id=1600107669]
+position = Vector2(2336, -280)
+script = ExtResource("5_entry")
+target_room_path = NodePath("../../../Rooms/Room 5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ROOM ENTRIES/4&5/EntryToRoom5" unique_id=1269106165]
+position = Vector2(0, 38)
+shape = SubResource("RectangleShape2D_71ii3")
+
+[node name="EntryToRoom4From5" type="Area2D" parent="ROOM ENTRIES/4&5" unique_id=1206983265]
+position = Vector2(2316, -280)
+script = ExtResource("5_entry")
+target_room_path = NodePath("../../../Rooms/Room 4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ROOM ENTRIES/4&5/EntryToRoom4From5" unique_id=621489035]
+position = Vector2(0, 38)
+shape = SubResource("RectangleShape2D_bt7bg")
+
+[node name="5&6" type="Node2D" parent="ROOM ENTRIES" unique_id=1819807393]
+
+[node name="EntryToRoom6" type="Area2D" parent="ROOM ENTRIES/5&6" unique_id=1155670747]
+position = Vector2(2980, 8)
+script = ExtResource("5_entry")
+target_room_path = NodePath("../../../Rooms/Room 6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ROOM ENTRIES/5&6/EntryToRoom6" unique_id=1039947115]
+shape = SubResource("RectangleShape2D_wbwoo")
+
+[node name="EntryToRoom5From6" type="Area2D" parent="ROOM ENTRIES/5&6" unique_id=846971857]
+position = Vector2(2976, -14.5)
+script = ExtResource("5_entry")
+target_room_path = NodePath("../../../Rooms/Room 5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ROOM ENTRIES/5&6/EntryToRoom5From6" unique_id=102071801]
+shape = SubResource("RectangleShape2D_tytul")
+
+[node name="6&7" type="Node2D" parent="ROOM ENTRIES" unique_id=1723809853]
+
+[node name="EntryToRoom7" type="Area2D" parent="ROOM ENTRIES/6&7" unique_id=391694424]
+position = Vector2(3492.5, 254)
+script = ExtResource("5_entry")
+target_room_path = NodePath("../../../Rooms/Room 7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ROOM ENTRIES/6&7/EntryToRoom7" unique_id=1440508508]
+shape = SubResource("RectangleShape2D_t634p")
+
+[node name="EntryToRoom6From7" type="Area2D" parent="ROOM ENTRIES/6&7" unique_id=1390354342]
+position = Vector2(3479, 319)
+script = ExtResource("5_entry")
+target_room_path = NodePath("../../../Rooms/Room 6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ROOM ENTRIES/6&7/EntryToRoom6From7" unique_id=83799865]
+position = Vector2(0, -65)
+shape = SubResource("RectangleShape2D_6hctx")
+
+[node name="7&8" type="Node2D" parent="ROOM ENTRIES" unique_id=102821120]
+position = Vector2(703, -5)
+
+[node name="EntryToRoom8" type="Area2D" parent="ROOM ENTRIES/7&8" unique_id=2138424279]
+position = Vector2(3492.5, 254)
+script = ExtResource("5_entry")
+target_room_path = NodePath("../../../Rooms/Room 8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ROOM ENTRIES/7&8/EntryToRoom8" unique_id=1352959247]
+shape = SubResource("RectangleShape2D_ues17")
+
+[node name="EntryToRoom7From8" type="Area2D" parent="ROOM ENTRIES/7&8" unique_id=1098007431]
+position = Vector2(3479, 319)
+script = ExtResource("5_entry")
+target_room_path = NodePath("../../../Rooms/Room 7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ROOM ENTRIES/7&8/EntryToRoom7From8" unique_id=1746799160]
+position = Vector2(0, -65)
+shape = SubResource("RectangleShape2D_xq18t")
+
+[node name="8&9" type="Node2D" parent="ROOM ENTRIES" unique_id=850312220]
+position = Vector2(703, -5)
+
+[node name="EntryToRoom9" type="Area2D" parent="ROOM ENTRIES/8&9" unique_id=1075872875]
+position = Vector2(4089, 129)
+script = ExtResource("5_entry")
+target_room_path = NodePath("../../../Rooms/Room 9")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ROOM ENTRIES/8&9/EntryToRoom9" unique_id=771674630]
+position = Vector2(0, -44)
+shape = SubResource("RectangleShape2D_rwifv")
+
+[node name="EntryToRoom8From9" type="Area2D" parent="ROOM ENTRIES/8&9" unique_id=764476277]
+position = Vector2(4089, 213)
+script = ExtResource("5_entry")
+target_room_path = NodePath("../../../Rooms/Room 8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ROOM ENTRIES/8&9/EntryToRoom8From9" unique_id=110272468]
+position = Vector2(0, -112)
+shape = SubResource("RectangleShape2D_ckok1")
+
+[node name="TutorialSign" parent="." unique_id=744949537 instance=ExtResource("24_tutorial")]
+position = Vector2(156, 272)
+trigger_delay = 1.0
+
+[connection signal="body_entered" from="EntryToRoom10" to="EntryToRoom10" method="_on_body_entered"]
+[connection signal="body_entered" from="ROOM ENTRIES/1&2/EntryToRoom1" to="ROOM ENTRIES/1&2/EntryToRoom1" method="_on_body_entered"]
+[connection signal="body_entered" from="ROOM ENTRIES/1&2/EntryToRoom2" to="ROOM ENTRIES/1&2/EntryToRoom2" method="_on_body_entered"]
+[connection signal="body_entered" from="ROOM ENTRIES/2&3/EntryToRoom3" to="ROOM ENTRIES/2&3/EntryToRoom3" method="_on_body_entered"]
+[connection signal="body_entered" from="ROOM ENTRIES/2&3/EntryToRoom2From3" to="ROOM ENTRIES/2&3/EntryToRoom2From3" method="_on_body_entered"]
+[connection signal="body_entered" from="ROOM ENTRIES/3&4/EntryToRoom4" to="ROOM ENTRIES/3&4/EntryToRoom4" method="_on_body_entered"]
+[connection signal="body_entered" from="ROOM ENTRIES/3&4/EntryToRoom3From4" to="ROOM ENTRIES/3&4/EntryToRoom3From4" method="_on_body_entered"]
+[connection signal="body_entered" from="ROOM ENTRIES/4&5/EntryToRoom5" to="ROOM ENTRIES/4&5/EntryToRoom5" method="_on_body_entered"]
+[connection signal="body_entered" from="ROOM ENTRIES/4&5/EntryToRoom4From5" to="ROOM ENTRIES/4&5/EntryToRoom4From5" method="_on_body_entered"]
+[connection signal="body_entered" from="ROOM ENTRIES/5&6/EntryToRoom6" to="ROOM ENTRIES/5&6/EntryToRoom6" method="_on_body_entered"]
+[connection signal="body_entered" from="ROOM ENTRIES/5&6/EntryToRoom5From6" to="ROOM ENTRIES/5&6/EntryToRoom5From6" method="_on_body_entered"]
+[connection signal="body_entered" from="ROOM ENTRIES/6&7/EntryToRoom7" to="ROOM ENTRIES/6&7/EntryToRoom7" method="_on_body_entered"]
+[connection signal="body_entered" from="ROOM ENTRIES/6&7/EntryToRoom6From7" to="ROOM ENTRIES/6&7/EntryToRoom6From7" method="_on_body_entered"]
+[connection signal="body_entered" from="ROOM ENTRIES/7&8/EntryToRoom8" to="ROOM ENTRIES/7&8/EntryToRoom8" method="_on_body_entered"]
+[connection signal="body_entered" from="ROOM ENTRIES/7&8/EntryToRoom7From8" to="ROOM ENTRIES/7&8/EntryToRoom7From8" method="_on_body_entered"]
+[connection signal="body_entered" from="ROOM ENTRIES/8&9/EntryToRoom9" to="ROOM ENTRIES/8&9/EntryToRoom9" method="_on_body_entered"]
+[connection signal="body_entered" from="ROOM ENTRIES/8&9/EntryToRoom8From9" to="ROOM ENTRIES/8&9/EntryToRoom8From9" method="_on_body_entered"]

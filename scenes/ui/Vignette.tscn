@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dk1wo78xlklx"]
+
+[ext_resource type="Shader" uid="uid://dkjqyq3mnsthc" path="res://assets/shaders/vignette.gdshader" id="1_vignette"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vignette"]
+shader = ExtResource("1_vignette")
+shader_parameter/vignette_intensity = 0.1830000086925
+shader_parameter/vignette_size = 0.77600003686
+shader_parameter/grain_amount = 0.0
+shader_parameter/grain_size = 1.458000021755
+
+[node name="Vignette" type="CanvasLayer" unique_id=1336692281]
+layer = 128
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1149406732]
+material = SubResource("ShaderMaterial_vignette")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)

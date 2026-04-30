@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://bi3bx6p3gv0w7"]
+
+[ext_resource type="Script" uid="uid://b6rrebf8v5a4" path="res://scripts/hazards/Hazard.gd" id="1_hazard"]
+[ext_resource type="Texture2D" uid="uid://c8x8g2x54p7sd" path="res://assets/sprites/particle.png" id="2_aer8x"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wire"]
+size = Vector2(32, 8)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_glow"]
+blend_mode = 1
+
+[node name="BrokenWire" type="Area2D" unique_id=298195996]
+script = ExtResource("1_hazard")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1564189712]
+shape = SubResource("RectangleShape2D_wire")
+
+[node name="Line2D" type="Line2D" parent="." unique_id=1303095676]
+points = PackedVector2Array(-16, 0, -5, -5, 5, 5, 16, 0)
+width = 4.0
+default_color = Color(1, 0.5, 0, 1)
+
+[node name="Sparks" type="CPUParticles2D" parent="." unique_id=199385027]
+modulate = Color(1, 1, 1, 1)
+material = SubResource("CanvasItemMaterial_glow")
+amount = 12
+texture = ExtResource("2_aer8x")
+emission_shape = 1
+emission_sphere_radius = 16.0
+gravity = Vector2(0, 98)
+initial_velocity_min = 20.0
+initial_velocity_max = 50.0
+scale_amount_min = 0.5
+scale_amount_max = 0.5
+color = Color(1, 1, 0, 1)

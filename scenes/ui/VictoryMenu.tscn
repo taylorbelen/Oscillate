@@ -1,0 +1,149 @@
+[gd_scene format=3 uid="uid://fp8gx6v3kddp"]
+
+[ext_resource type="Script" uid="uid://buqbthlnevrds" path="res://scripts/ui/VictoryMenu.gd" id="1_victory"]
+[ext_resource type="FontFile" uid="uid://do2kwbc4oa6nw" path="res://assets/fonts/font.otf" id="2_font"]
+[ext_resource type="StyleBox" uid="uid://bvsynuwq5uhak" path="res://new_style_box_texture.tres" id="3_mcaon"]
+[ext_resource type="LabelSettings" uid="uid://cto7r1ojwufd2" path="res://assets/gui/LabelSettings.tres" id="4_ystj3"]
+
+[sub_resource type="Theme" id="Theme_victory"]
+default_font = ExtResource("2_font")
+
+[sub_resource type="LabelSettings" id="LabelSettings_ystj3"]
+font = ExtResource("2_font")
+font_size = 36
+
+[sub_resource type="LabelSettings" id="LabelSettings_5xbfj"]
+font = ExtResource("2_font")
+font_size = 24
+font_color = Color(0.75094366, 0.99999994, 0.7810149, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_glkpt"]
+font = ExtResource("2_font")
+font_size = 18
+
+[sub_resource type="LabelSettings" id="LabelSettings_2xqup"]
+font = ExtResource("2_font")
+
+[node name="VictoryMenu" type="CanvasLayer" unique_id=1788550963]
+process_mode = 3
+layer = 260
+script = ExtResource("1_victory")
+
+[node name="Dim" type="ColorRect" parent="." unique_id=196807540]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.7)
+
+[node name="Root" type="Control" parent="." unique_id=134194992]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_victory")
+
+[node name="MenuPanel" type="Panel" parent="Root" unique_id=1209521456]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -240.0
+offset_top = -190.0
+offset_right = 240.0
+offset_bottom = 190.0
+theme_override_styles/panel = ExtResource("3_mcaon")
+
+[node name="MarginContainer" type="MarginContainer" parent="Root/MenuPanel" unique_id=2007124635]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="Root/MenuPanel/MarginContainer" unique_id=973915212]
+layout_mode = 2
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="Root/MenuPanel/MarginContainer/VBox" unique_id=175111076]
+layout_mode = 2
+text = "Completion"
+label_settings = SubResource("LabelSettings_ystj3")
+horizontal_alignment = 1
+
+[node name="TimeLabel" type="Label" parent="Root/MenuPanel/MarginContainer/VBox" unique_id=1916676766]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.637493, 1, 0.5505317, 1)
+text = "Final Time: 00:00.000"
+label_settings = SubResource("LabelSettings_5xbfj")
+horizontal_alignment = 1
+
+[node name="NameEdit" type="LineEdit" parent="Root/MenuPanel/MarginContainer/VBox" unique_id=1376750692]
+layout_mode = 2
+placeholder_text = "Enter name"
+alignment = 1
+
+[node name="SaveButton" type="Button" parent="Root/MenuPanel/MarginContainer/VBox" unique_id=1306585004]
+layout_mode = 2
+text = "Save Time"
+
+[node name="SavedLabel" type="Label" parent="Root/MenuPanel/MarginContainer/VBox" unique_id=2097293887]
+layout_mode = 2
+text = "Saved."
+label_settings = SubResource("LabelSettings_glkpt")
+horizontal_alignment = 1
+
+[node name="RetryButton" type="Button" parent="Root/MenuPanel/MarginContainer/VBox" unique_id=1599409946]
+layout_mode = 2
+text = "Retry"
+
+[node name="MainMenuButton" type="Button" parent="Root/MenuPanel/MarginContainer/VBox" unique_id=1448924657]
+layout_mode = 2
+text = "Return to Main Menu"
+
+[node name="LeaderboardPanel" type="Panel" parent="Root" unique_id=85388746]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -360.0
+offset_top = -190.0
+offset_right = -20.0
+offset_bottom = 190.0
+theme_override_styles/panel = ExtResource("3_mcaon")
+
+[node name="MarginContainer" type="MarginContainer" parent="Root/LeaderboardPanel" unique_id=1131497449]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="Root/LeaderboardPanel/MarginContainer" unique_id=371614196]
+layout_mode = 2
+
+[node name="LeaderboardLabel" type="Label" parent="Root/LeaderboardPanel/MarginContainer/VBox" unique_id=2146111129]
+layout_mode = 2
+text = "Leaderboard"
+label_settings = ExtResource("4_ystj3")
+horizontal_alignment = 1
+
+[node name="LeaderboardList" type="Label" parent="Root/LeaderboardPanel/MarginContainer/VBox" unique_id=854619474]
+layout_mode = 2
+text = "No times yet."
+label_settings = SubResource("LabelSettings_2xqup")
+autowrap_mode = 2

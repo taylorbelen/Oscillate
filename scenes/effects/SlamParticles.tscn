@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://df2mpy4u8m6q"]
+
+[sub_resource type="Curve" id="Curve_slam"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[node name="SlamParticles" type="CPUParticles2D"]
+emitting = false
+amount = 12
+one_shot = true
+explosiveness = 1.0
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 50.0
+initial_velocity_max = 100.0
+scale_amount_min = 2.0
+scale_amount_max = 4.0
+scale_amount_curve = SubResource("Curve_slam")
+color = Color(0.8, 0.8, 0.8, 1)

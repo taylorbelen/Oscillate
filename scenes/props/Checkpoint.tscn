@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://cqt7r62rs6hq6"]
+
+[ext_resource type="Script" uid="uid://d4enuwmnvryqa" path="res://scripts/interactables/Checkpoint.gd" id="1_checkpoint"]
+[ext_resource type="Texture2D" uid="uid://ddfwt85lo7oc2" path="res://assets/sprites/checkpoint.png" id="2_yt2a0"]
+[ext_resource type="Texture2D" uid="uid://7hl8xala7os8" path="res://assets/sprites/spot.png" id="3_j5qqt"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j5qqt"]
+atlas = ExtResource("2_yt2a0")
+region = Rect2(0, 0, 32, 42)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m6gyp"]
+atlas = ExtResource("2_yt2a0")
+region = Rect2(32, 0, 32, 42)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jrtbj"]
+atlas = ExtResource("2_yt2a0")
+region = Rect2(64, 0, 32, 42)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7h2d7"]
+atlas = ExtResource("2_yt2a0")
+region = Rect2(96, 0, 32, 42)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_88cbg"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j5qqt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m6gyp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jrtbj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7h2d7")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_checkpoint"]
+size = Vector2(18, 34)
+
+[node name="Checkpoint" type="Area2D" unique_id=284291950]
+script = ExtResource("1_checkpoint")
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=1741063760]
+visible = false
+light_mask = 2
+position = Vector2(0, 13)
+sprite_frames = SubResource("SpriteFrames_88cbg")
+frame_progress = 0.7936068
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1435949427]
+position = Vector2(-1, 17)
+shape = SubResource("RectangleShape2D_checkpoint")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=447006601]
+visible = false
+texture = ExtResource("3_j5qqt")
+
+[node name="SpriteIlluminator" type="PointLight2D" parent="." unique_id=1982736450]
+visible = false
+blend_mode = 2
+texture = ExtResource("3_j5qqt")

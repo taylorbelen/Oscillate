@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://ct8s7gvim041e"]
+
+[ext_resource type="Script" uid="uid://04sjtctosy0h" path="res://scripts/interactables/MovingPlatform.gd" id="1_platform"]
+
+[node name="MovingPlatform" type="AnimatableBody2D" unique_id=1916394914]
+script = ExtResource("1_platform")
+show_path = null
+path_color = null

@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://c7xk8p6n7n7n7"]
+
+[ext_resource type="Script" uid="uid://c1b0b26vd7u4u" path="res://scripts/hazards/KillZone.gd" id="1_script"]
+
+[node name="KillZone" type="Area2D" unique_id=1273149839]
+collision_layer = 0
+script = ExtResource("1_script")

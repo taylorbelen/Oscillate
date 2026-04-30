@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://c6xk8p6n7n7n7"]
+
+[ext_resource type="Script" path="res://scripts/world/ScreenTransition.gd" id="1_script"]
+
+[sub_resource type="Shader" id="Shader_wipe"]
+code = "shader_type canvas_item;
+render_mode unshaded;
+
+uniform int wipe_type = 0;
+uniform float circle_size : hint_range(0.0, 2.0) = 2.0;
+uniform float vertical_progress : hint_range(0.0, 1.0) = 0.0;
+uniform vec2 center = vec2(0.5, 0.5);
+uniform float screen_ratio = 1.77777778;
+uniform float fade_alpha : hint_range(0.0, 1.0) = 0.0;
+
+void fragment() {
+	if (wipe_type == 0) {
+		vec2 uv = UV;
+		uv.x *= screen_ratio;
+		vec2 target_center = center;
+		target_center.x *= screen_ratio;
+		float dist = distance(uv, target_center);
+		COLOR = vec4(0.0, 0.0, 0.0, step(circle_size, dist) * fade_alpha);
+	} else {
+		COLOR = vec4(0.0, 0.0, 0.0, step(UV.y, vertical_progress) * fade_alpha);
+	}
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wipe"]
+shader = SubResource("Shader_wipe")
+shader_parameter/wipe_type = 0
+shader_parameter/circle_size = 2.0
+shader_parameter/vertical_progress = 0.0
+shader_parameter/center = Vector2(0.5, 0.5)
+shader_parameter/screen_ratio = 1.77777778
+shader_parameter/fade_alpha = 0.0
+
+[node name="ScreenTransition" type="CanvasLayer"]
+process_mode = 3
+layer = 120
+script = ExtResource("1_script")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+material = SubResource("ShaderMaterial_wipe")
+color = Color(0, 0, 0, 1)

@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://b0bpp6mmwosly"]
+
+[ext_resource type="Script" uid="uid://v1784ixuxetk" path="res://scripts/interactables/DashRefill.gd" id="1_refill"]
+[ext_resource type="Shader" uid="uid://ckq55alh65tbs" path="res://scenes/props/DashRefill.gdshader" id="2_eus3p"]
+[ext_resource type="Texture2D" uid="uid://t2kj0mlkjnql" path="res://assets/sprites/dashRefill.png" id="3_eus3p"]
+[ext_resource type="Texture2D" uid="uid://c7fd1lqwayq4f" path="res://assets/sprites/dashRefillOutline.png" id="4_071yd"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_eus3p"]
+shader = ExtResource("2_eus3p")
+shader_parameter/glow_color = Color(1, 0.38431373, 0, 1)
+shader_parameter/radius = 10.000000475
+shader_parameter/intensity = 2.000000095
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_refill"]
+radius = 21.333334
+
+[node name="DashRefill" type="Area2D" unique_id=647151802]
+scale = Vector2(0.75, 0.75)
+script = ExtResource("1_refill")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=322583848]
+light_mask = 2
+material = SubResource("ShaderMaterial_eus3p")
+position = Vector2(1, 0)
+rotation = 0.61086524
+texture = ExtResource("3_eus3p")
+
+[node name="OutlineSprite2D" type="Sprite2D" parent="." unique_id=1976193175]
+visible = false
+light_mask = 2
+material = SubResource("ShaderMaterial_eus3p")
+position = Vector2(1, 0)
+rotation = 0.61086524
+texture = ExtResource("4_071yd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1849544687]
+shape = SubResource("CircleShape2D_refill")

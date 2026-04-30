@@ -1,0 +1,100 @@
+[gd_scene format=3 uid="uid://ccfmwxs6hro4j"]
+
+[ext_resource type="Texture2D" uid="uid://cjkvm00s2v53e" path="res://assets/gui/arrow_left.png" id="1_jhbpp"]
+[ext_resource type="Texture2D" uid="uid://b20ccfodi152w" path="res://assets/gui/arrow_right.png" id="2_d1p3r"]
+[ext_resource type="FontFile" uid="uid://do2kwbc4oa6nw" path="res://assets/fonts/font.otf" id="3_5dnos"]
+[ext_resource type="Texture2D" uid="uid://dukbr01vcpjr" path="res://assets/gui/c_key.png" id="4_2bvfy"]
+[ext_resource type="Texture2D" uid="uid://ckri0gxp08xux" path="res://assets/gui/z_key.png" id="5_q1pdu"]
+
+[node name="KeyboardGuide" type="Control" unique_id=1299766238]
+layout_mode = 3
+anchors_preset = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1764175407]
+layout_mode = 0
+offset_right = 144.0
+offset_bottom = 47.0
+theme_override_constants/separation = 18
+
+[node name="Movement" type="VBoxContainer" parent="HBoxContainer" unique_id=777751819]
+layout_mode = 2
+
+[node name="Keys" type="HBoxContainer" parent="HBoxContainer/Movement" unique_id=1996506052]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Left" type="TextureRect" parent="HBoxContainer/Movement/Keys" unique_id=589303768]
+layout_mode = 2
+texture = ExtResource("1_jhbpp")
+expand_mode = 2
+
+[node name="Right" type="TextureRect" parent="HBoxContainer/Movement/Keys" unique_id=2015300429]
+layout_mode = 2
+texture = ExtResource("2_d1p3r")
+expand_mode = 2
+
+[node name="Movement" type="Label" parent="HBoxContainer/Movement" unique_id=1871148086]
+light_mask = 0
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.8)
+theme_override_constants/shadow_outline_size = 3
+theme_override_fonts/font = ExtResource("3_5dnos")
+theme_override_font_sizes/font_size = 16
+text = "Movement"
+horizontal_alignment = 1
+
+[node name="Jump" type="VBoxContainer" parent="HBoxContainer" unique_id=2063066493]
+layout_mode = 2
+
+[node name="Keys" type="HBoxContainer" parent="HBoxContainer/Jump" unique_id=2082562359]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="C" type="TextureRect" parent="HBoxContainer/Jump/Keys" unique_id=1339713097]
+layout_mode = 2
+texture = ExtResource("4_2bvfy")
+expand_mode = 2
+
+[node name="Jump" type="Label" parent="HBoxContainer/Jump" unique_id=1461097293]
+light_mask = 0
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.8)
+theme_override_constants/shadow_outline_size = 3
+theme_override_fonts/font = ExtResource("3_5dnos")
+theme_override_font_sizes/font_size = 16
+text = "Jump"
+horizontal_alignment = 1
+
+[node name="Grab" type="VBoxContainer" parent="HBoxContainer" unique_id=483806140]
+layout_mode = 2
+
+[node name="Keys" type="HBoxContainer" parent="HBoxContainer/Grab" unique_id=638587341]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Z" type="TextureRect" parent="HBoxContainer/Grab/Keys" unique_id=700115422]
+layout_mode = 2
+texture = ExtResource("5_q1pdu")
+expand_mode = 2
+
+[node name="HoldInteract" type="Label" parent="HBoxContainer/Grab" unique_id=506950527]
+light_mask = 0
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.8)
+theme_override_constants/shadow_outline_size = 3
+theme_override_fonts/font = ExtResource("3_5dnos")
+theme_override_font_sizes/font_size = 16
+text = "Hold/Interact"
+horizontal_alignment = 1

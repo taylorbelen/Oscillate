@@ -1,0 +1,99 @@
+[gd_scene format=3 uid="uid://ca8aabnwxs2qw"]
+
+[ext_resource type="Script" uid="uid://vfpd5imks3en" path="res://scripts/ui/DialogueBubble.gd" id="1_bubble"]
+[ext_resource type="Texture2D" uid="uid://cbj0d50sf4opy" path="res://assets/gui/frames.png" id="2_vhfpf"]
+[ext_resource type="FontFile" uid="uid://do2kwbc4oa6nw" path="res://assets/fonts/font.otf" id="3_3ovye"]
+[ext_resource type="Script" uid="uid://bdjlds0vv7gt" path="res://scripts/effects/DropFadeEffect.gd" id="4_effect"]
+[ext_resource type="Script" uid="uid://xb20sftnd76q" path="res://scripts/effects/VibrateEffect.gd" id="5_vibrate"]
+
+[sub_resource type="RichTextEffect" id="RichTextEffect_dropfade"]
+script = ExtResource("4_effect")
+
+[sub_resource type="RichTextEffect" id="RichTextEffect_vibrate"]
+script = ExtResource("5_vibrate")
+
+[node name="DialogueBubble" type="CanvasLayer" unique_id=1328333426]
+layer = 100
+script = ExtResource("1_bubble")
+
+[node name="Control" type="Control" parent="." unique_id=1491467907]
+light_mask = 0
+layout_mode = 3
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 100.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="Background" type="NinePatchRect" parent="Control" unique_id=1371404523]
+light_mask = 0
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -600.0
+offset_top = 24.0
+offset_right = 600.0
+offset_bottom = 143.0
+grow_horizontal = 2
+texture = ExtResource("2_vhfpf")
+region_rect = Rect2(0.9900136, 163.81886, 94.037315, 88.20857)
+patch_margin_left = 16
+patch_margin_top = 16
+patch_margin_right = 16
+patch_margin_bottom = 16
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Control/Background" unique_id=234664161]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 10
+
+[node name="Label" type="RichTextLabel" parent="Control/Background/MarginContainer" unique_id=1304002865]
+light_mask = 0
+layout_mode = 2
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.8)
+theme_override_constants/shadow_outline_size = 4
+theme_override_fonts/normal_font = ExtResource("3_3ovye")
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
+text = "[dropfade]Sample Dialogue Text goes here. This should be crisp and HD at the top of the screen.[/dropfade]"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+custom_effects = [SubResource("RichTextEffect_dropfade"), SubResource("RichTextEffect_vibrate")]
+
+[node name="NextIndicator" type="Polygon2D" parent="Control/Background" unique_id=1411223344]
+light_mask = 0
+position = Vector2(1174, 82)
+polygon = PackedVector2Array(-10, 0, 10, 0, 0, 12)
+
+[node name="KeyHint" type="Label" parent="Control/Background/NextIndicator" unique_id=667951672]
+light_mask = 0
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -6.0
+offset_top = -19.0
+offset_right = 6.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.8)
+theme_override_constants/shadow_outline_size = 3
+theme_override_fonts/font = ExtResource("3_3ovye")
+theme_override_font_sizes/font_size = 16
+text = "Z"
+horizontal_alignment = 1

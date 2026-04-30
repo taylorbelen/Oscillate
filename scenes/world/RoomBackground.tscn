@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://2f0f3ljsq8xu"]
+
+[ext_resource type="Script" uid="uid://b6qsw2571r8nv" path="res://scripts/world/RoomBackground.gd" id="1_roombackground"]
+[ext_resource type="Texture2D" uid="uid://dofw7qp8r3qfb" path="res://assets/background/spacebg.png" id="2_spacebg"]
+
+[node name="RoomBackground" type="Node2D" unique_id=536142248]
+modulate = Color(0.378, 0.378, 0.378, 1)
+z_index = -40
+script = ExtResource("1_roombackground")
+
+[node name="Layer1" type="Parallax2D" parent="." unique_id=1144676213]
+scroll_scale = Vector2(0.1, 0.1)
+repeat_size = Vector2(256, 256)
+repeat_times = 10
+
+[node name="Sprite2D" type="Sprite2D" parent="Layer1" unique_id=561572687]
+texture = ExtResource("2_spacebg")
+
+[node name="Layer2" type="Parallax2D" parent="." unique_id=273558678]
+scroll_scale = Vector2(0.2, 0.2)
+repeat_size = Vector2(256, 256)
+repeat_times = 10
+
+[node name="Sprite2D" type="Sprite2D" parent="Layer2" unique_id=1778508039]
+texture = ExtResource("2_spacebg")
+
+[node name="Layer3" type="Parallax2D" parent="." unique_id=539661898]
+scroll_scale = Vector2(0.35, 0.35)
+repeat_size = Vector2(256, 256)
+repeat_times = 10
+
+[node name="Sprite2D" type="Sprite2D" parent="Layer3" unique_id=398969370]
+texture = ExtResource("2_spacebg")
+
+[node name="Layer4" type="Parallax2D" parent="." unique_id=1621204155]
+scroll_scale = Vector2(0.5, 0.5)
+repeat_size = Vector2(256, 256)
+repeat_times = 10
+
+[node name="Sprite2D" type="Sprite2D" parent="Layer4" unique_id=1638691247]
+texture = ExtResource("2_spacebg")
+
+[node name="Layer5" type="Parallax2D" parent="." unique_id=2049234944]
+scroll_scale = Vector2(0.7, 0.7)
+repeat_size = Vector2(256, 256)
+repeat_times = 10
+
+[node name="Sprite2D" type="Sprite2D" parent="Layer5" unique_id=846434743]
+texture = ExtResource("2_spacebg")
